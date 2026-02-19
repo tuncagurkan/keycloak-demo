@@ -1,0 +1,50 @@
+{
+  "id": "test-realm",
+  "realm": "test-realm",
+  "enabled": true,
+  "clients": [
+    {
+      "clientId": "service-a",
+      "enabled": true,
+      "clientAuthenticatorType": "client-secret",
+      "secret": "service-a-secret",
+      "directAccessGrantsEnabled": true,
+      "publicClient": false,
+      "protocol": "openid-connect",
+      "standardFlowEnabled": true,
+      "serviceAccountsEnabled": true,
+      "redirectUris": ["*"]
+    },
+    {
+      "clientId": "service-b",
+      "enabled": true,
+      "clientAuthenticatorType": "client-secret",
+      "secret": "service-b-secret",
+      "directAccessGrantsEnabled": true,
+      "publicClient": false,
+      "protocol": "openid-connect",
+      "standardFlowEnabled": true,
+      "serviceAccountsEnabled": true,
+      "redirectUris": ["*"]
+    }
+  ],
+  "roles": {
+    "realm": {
+      "USER": {}
+    }
+  },
+  "users": [
+    {
+      "username": "testuser",
+      "enabled": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "123456",
+          "temporary": false
+        }
+      ],
+      "realmRoles": ["USER"]
+    }
+  ]
+}

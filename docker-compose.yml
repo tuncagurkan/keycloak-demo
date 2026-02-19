@@ -1,0 +1,36 @@
+version: "3.8"
+
+services:
+  keycloak-demo:
+    image: quay.io/keycloak/keycloak:21.1.1
+    container_name: keycloak-demo
+    environment:
+      KEYCLOAK_ADMIN: admin
+      KEYCLOAK_ADMIN_PASSWORD: admin
+    command: start-dev --import-realm
+    ports:
+      - "8180:8080"
+    volumes:
+      - ./keycloak/realm-export.json:/opt/keycloak/data/import/realm-export.json
+
+  service-a:
+    build: ./service-a
+    container_name: service-a
+    ports:
+      - "8001:8001"
+    environment:
+      KEYCLOAK_URL: http://keycloak-demo:8080
+      REALM: test-realm
+    depends_on:
+      - keycloak-demo
+
+  service-b:
+    build: ./service-b
+    container_name: service-b
+    ports:
+      - "8002:8002"
+    environment:
+      KEYCLOAK_URL: http://keycloak-demo:8080
+      REALM: test-realm
+    depends_on:
+      - keycloak-demo
